@@ -1,4 +1,3 @@
-#include <QtGui>
 #include <QDebug>
 #include <QHBoxLayout>
 #include <QVBoxLayout>

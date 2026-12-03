@@ -10,6 +10,8 @@ Editor::Editor(QWidget * parent, Qt::WindowFlags flags) :
 	crearMenus();
 	crearStatusBar();
 
+	dialogoBuscar = NULL;
+
 	rutaFicheroActual = QString("");
 }
 
@@ -20,7 +22,7 @@ void Editor::crearActions() {
 	accionGuardarComo = new QAction("Guardar Como",this);
 	accionAbrir = new QAction("Abrir",this);
 	accionNuevo = new QAction("Nuevo",this);
-	accionBuscar = new QAction("Buscar",this);
+	accionDialogoBuscar = new QAction("Buscar",this);
 
 	connect(accionSalir,
 			SIGNAL(triggered()),
@@ -57,7 +59,7 @@ void Editor::crearActions() {
 		accion->setVisible(false);
 	}
 
-	connect(accionBuscar,
+	connect(accionDialogoBuscar,
 			SIGNAL(triggered()),
 			this,
 			SLOT(slotAbrirDialogoBuscar()));
@@ -73,14 +75,14 @@ void Editor::crearMenus() {
 	menuFitxer->addAction(accionGuardarComo);
 	menuFitxer->addAction(accionAbrir);
 	menuFitxer->addAction(accionNuevo);
-	menuBuscar->addAction(accionBuscar);
+	menuBuscar->addAction(accionDialogoBuscar);
 
 	editorCentral->addAction(accionSalir);
 	editorCentral->addAction(accionGuardar);
 	editorCentral->addAction(accionGuardarComo);
 	editorCentral->addAction(accionAbrir);
 	editorCentral->addAction(accionNuevo);
-	editorCentral->addAction(accionBuscar);
+	editorCentral->addAction(accionDialogoBuscar);
 	editorCentral->setContextMenuPolicy(Qt::ActionsContextMenu);
 
 	for (int i = 0; i < accionesFicherosRecientes.length(); ++i) {
@@ -264,6 +266,43 @@ void Editor::abrirArchivo(QString ruta) {
 }
 
 void Editor::slotAbrirDialogoBuscar() {
-	dialogoBuscar = new FindDialog();
+	if(dialogoBuscar == NULL) {
+		dialogoBuscar = new FindDialog();
+
+		connect(dialogoBuscar,
+				SIGNAL(findNext(const QString &,Qt::CaseSensitivity)),
+				this,
+				SLOT(slotFindNext(const QString &,Qt::CaseSensitivity)));
+
+		connect(dialogoBuscar,
+				SIGNAL(findPrevious(const QString &,Qt::CaseSensitivity)),
+				this,
+				SLOT(slotFindPrevious(const QString &,Qt::CaseSensitivity)));
+	}
+
 	dialogoBuscar->show();
+}
+
+void Editor::slotFindNext(const QString &text, Qt::CaseSensitivity cs) {
+	QTextCursor cursorActual = editorCentral->textCursor();
+
+	QTextDocument::FindFlags opciones;
+
+	if(cs == Qt::CaseSensitive)
+		opciones = opciones | QTextDocument::FindCaseSensitively;
+
+	QTextCursor nuevoCursor = editorCentral->document()->find(text,cursorActual,opciones);
+	editorCentral->setTextCursor(nuevoCursor);
+}
+
+void Editor::slotFindPrevious(const QString &text, Qt::CaseSensitivity cs) {
+	QTextCursor cursorActual = editorCentral->textCursor();
+
+	QTextDocument::FindFlags opciones = QTextDocument::FindBackward;
+
+	if(cs == Qt::CaseSensitive)
+		opciones = opciones | QTextDocument::FindCaseSensitively;
+
+	QTextCursor nuevoCursor = editorCentral->document()->find(text,cursorActual,opciones);
+	editorCentral->setTextCursor(nuevoCursor);
 }

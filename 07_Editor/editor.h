@@ -36,7 +36,7 @@ public:
 		*accionGuardarComo,
 		*accionAbrir,
 		*accionNuevo,
-		*accionBuscar;
+		*accionDialogoBuscar;
 
 	QTextEdit *editorCentral;
 
@@ -70,6 +70,8 @@ public slots:
 	void slotLimpiar();
 	void slotAbrirFicheroReciente();
 	void slotAbrirDialogoBuscar();
+	void slotFindNext(const QString &,Qt::CaseSensitivity);
+	void slotFindPrevious(const QString &,Qt::CaseSensitivity);
 };
 
 #endif
