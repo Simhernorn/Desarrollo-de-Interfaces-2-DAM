@@ -9,7 +9,8 @@
 
 #include "bola.h"
 
-class MainWindow : public QMainWindow{
+class MainWindow : public QMainWindow
+{
 Q_OBJECT
 
 public:
@@ -21,7 +22,7 @@ public:
 
 	QVector<Bola*> bolas;
 
-	void crearBolas();
+	void crearBolas(int);
 
 public slots:
 	void slotTemporizador();

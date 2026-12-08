@@ -16,5 +16,5 @@ echo "QT += widgets" >> "$fichero"
 
 qmake
 echo "qmake hecho"
-mingw32-make
+make
 echo "make hecho"
