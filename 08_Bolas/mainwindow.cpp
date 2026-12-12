@@ -15,7 +15,7 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent)
 			this,
 			SLOT(slotTemporizador()));
 
-	crearBolas(5);
+	crearBolas(10);
 	//bola = new Bola(200,150,2,-0.9);
 }
 
@@ -40,21 +40,29 @@ void MainWindow::crearBolas(int numBolas)
 
 void MainWindow::slotTemporizador()
 {
-	foreach(Bola *bola, bolas)
-	{
-		bola->mover(width(),height());
-	}
+	// Bucle de puta mierda para mover las putas bolas
+	for(int i = 0; i < bolas.size(); i++)
+		bolas[i]->mover(width(),height());
 
-	// Latigazo a QT pa que vuelva a pintar la mierda de la pantalla
+
+	// Bucle de mierda para comprobar si chocan las bolas
+	for(int i = 0; i < bolas.size(); i++)
+		for(int j = 0; j < bolas.size(); j++)
+			bolas[i]->choca(bolas[j]);
+
+
+	// Latigazo a Qt pa que vuelva a pintar la mierda de la pantalla
 	update();
 }
 
+// Qt hace el PaintEvent cuando le sale de los huevos hermano, ya pa que
+// El evento este de mierda es lo que se va a ejecutar cada vez que se ejecute el update()
 void MainWindow::paintEvent(QPaintEvent * event)
 {
 	QPainter pintor(this);
-	for(Bola *bola : bolas)
+	for(int i = 0; i < bolas.size(); i++)
 	{
-		pintor.setBrush(bola->color);
-		pintor.drawEllipse(bola->posX,bola->posY,50,50);
+		pintor.setBrush(bolas[i]->color);
+		pintor.drawEllipse(bolas[i]->posX,bolas[i]->posY,bolas[i]->diametro,bolas[i]->diametro);
 	}
 }
