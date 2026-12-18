@@ -18,6 +18,22 @@ class MainWindow : public QMainWindow
 Q_OBJECT
 
 public:
+	QStringList nombres = {"Hugo",
+						   "Josep Antoni",
+						   "Antuan",
+						   "Joan",
+						   "David",
+						   "Xavier",
+						   "Asier",
+						   "Aaron",
+						   "Iker",
+						   "Cesar",
+						   "Izan",
+						   "Carles",
+						   "Julio Alberto",
+						   "Mateo",
+						   "Marc"};
+
 	QMenuBar *menuBar;
 	QMenu *menuInfo;
 	QAction *accionDInformacion;

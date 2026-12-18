@@ -5,12 +5,15 @@
 #include <QVector>
 #include <QDialog>
 #include <QLayout>
+#include <QVector>
+
+#include "bola.h"
 
 class DInformacion : public QDialog, public Ui::DInformacion {
 Q_OBJECT
 
 public:
-	DInformacion(QWidget *parent = NULL);
+	DInformacion(QVector<Bola*>*,QWidget *parent = NULL);
 
 public slots:
 	void slotEjemplo();

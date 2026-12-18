@@ -15,6 +15,7 @@ public:
 
 	static const int VIDAMAX = 100;
 	int vida;
+	QString nombre;
 
 	int diametro;
 	void mover(int,int);

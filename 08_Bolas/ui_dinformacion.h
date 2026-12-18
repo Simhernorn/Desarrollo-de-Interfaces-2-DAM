@@ -14,7 +14,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QDialogButtonBox>
-#include <QtWidgets/QListView>
+#include <QtWidgets/QListWidget>
 #include <QtWidgets/QVBoxLayout>
 
 QT_BEGIN_NAMESPACE
@@ -23,7 +23,7 @@ class Ui_DInformacion
 {
 public:
     QVBoxLayout *verticalLayout;
-    QListView *listaBolas;
+    QListWidget *listaBolas;
     QDialogButtonBox *buttonBox;
 
     void setupUi(QDialog *DInformacion)
@@ -33,7 +33,7 @@ public:
         DInformacion->resize(367, 288);
         verticalLayout = new QVBoxLayout(DInformacion);
         verticalLayout->setObjectName("verticalLayout");
-        listaBolas = new QListView(DInformacion);
+        listaBolas = new QListWidget(DInformacion);
         listaBolas->setObjectName("listaBolas");
 
         verticalLayout->addWidget(listaBolas);

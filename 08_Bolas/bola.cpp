@@ -79,6 +79,7 @@ void Bola::pinta(QPainter &pintor){
 	pintor.setBrush(Qt::red);
 	float anchoRojo = diametro - anchoVerde;
 	pintor.drawRect(posX + anchoVerde, posY - 15, anchoRojo, 10);
+	pintor.drawText(posX,posY+diametro+15,nombre);
 }
 
 void Bola::mover(int width, int height)

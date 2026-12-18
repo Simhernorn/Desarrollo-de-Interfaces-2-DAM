@@ -43,8 +43,9 @@ void MainWindow::creaActions(){
 }
 
 void MainWindow::slotDialogoInformacion() {
-	if(dInformacion == NULL)
-		dInformacion = new DInformacion();
+	if(dInformacion == NULL) {
+		dInformacion = new DInformacion(&bolas);
+	}
 
 	dInformacion->show();
 }
@@ -67,6 +68,7 @@ void MainWindow::crearBolas(int numBolas)
 		nuevaBola->color = QColor(rand()%256,
 								  rand()%256,
 								  rand()%256);
+		nuevaBola->nombre = nombres.at(i%nombres.length());
 		bolas.append(nuevaBola);
 	}
 }
@@ -123,6 +125,7 @@ void MainWindow::mouseReleaseEvent(QMouseEvent * event)
 		velocitatY = velocitatY / 50;
 	}
 	Bola *nueva = new Bola(mousePressX,mousePressY,velocitatX,velocitatY);
+	nueva->nombre = nombres.at(rand()%nombres.length());
 	nueva->posX = nueva->posX - nueva->diametro/2;
 	nueva->posY = nueva->posY - nueva->diametro/2;
 	nueva->color = QColor(rand()%256,
