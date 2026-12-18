@@ -6,17 +6,33 @@
 #include <QPainter>
 #include <QTimer>
 #include <QVector>
+#include <QMenu>
+#include <QAction>
+#include <QMenuBar>
 
 #include "bola.h"
+#include "dinformacion.h"
 
 class MainWindow : public QMainWindow
 {
 Q_OBJECT
 
 public:
+	QMenuBar *menuBar;
+	QMenu *menuInfo;
+	QAction *accionDInformacion;
+	DInformacion *dInformacion;
+
+	void creaMenus();
+	void creaActions();
+
 	MainWindow(QWidget *parent = NULL);
 
-	void paintEvent(QPaintEvent * event);// [virtual protected]
+	void paintEvent(QPaintEvent * event);
+	void mouseReleaseEvent(QMouseEvent * event);
+	void mousePressEvent(QMouseEvent * event);
+
+	double mousePressX, mousePressY;
 
 	Bola *bola;
 
@@ -26,6 +42,7 @@ public:
 
 public slots:
 	void slotTemporizador();
+	void slotDialogoInformacion();
 };
 
 #endif

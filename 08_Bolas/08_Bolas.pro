@@ -14,6 +14,9 @@ INCLUDEPATH += .
 #DEFINES += QT_DISABLE_DEPRECATED_UP_TO=0x060000 # disables all APIs deprecated in Qt 6.0.0 and earlier
 
 # Input
-HEADERS += bola.h mainwindow.h
-SOURCES += bola.cpp main.cpp mainwindow.cpp
+HEADERS += bola.h mainwindow.h \
+	dinformacion.h
+SOURCES += bola.cpp main.cpp mainwindow.cpp \
+	dinformacion.cpp
+FORMS += dinformacion.ui
 QT += widgets
